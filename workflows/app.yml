@@ -1,0 +1,19 @@
+name: Build Android App
+
+on:
+  workflow_dispatch:
+  commit:
+    branches: [main]
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gh-builder-android/GHbuilder@v1.0.0
+        with:
+          app_name: "My Web App"
+          package_name: "AtmacaRemote.zip"
+          web_dir: "dist"
+          output_format: "apk"
+          build_variant: "release"
