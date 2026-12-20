@@ -1,19 +1,30 @@
-name: Build Android App
+name: Build APK
 
 on:
-  workflow_dispatch:
-  commit:
+  push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
-  android:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: gh-builder-android/GHbuilder@v1.0.0
+
+      - uses: actions/setup-java@v4
         with:
-          app_name: "My Web App"
-          package_name: "AtmacaRemote.zip"
-          web_dir: "dist"
-          output_format: "apk"
-          build_variant: "release"
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - run: gradle assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AtmacaRemote-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
